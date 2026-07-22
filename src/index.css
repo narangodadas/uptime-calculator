@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------
+   Theme tokens — light is the default theme.
+   Dark theme activates via [data-theme="dark"]
+   on <html>, toggled from the UI.
+---------------------------------------------- */
+:root {
+  --bg-app: #f4f6fb;
+  --bg-app-accent: #eef1fb;
+  --bg-panel: #ffffff;
+  --bg-panel-alt: #f8f9fd;
+
+  --border: #e6e9f2;
+  --border-strong: #d9deec;
+
+  --text-primary: #12172b;
+  --text-secondary: #626a85;
+  --text-muted: #9aa1b8;
+
+  --accent: #6366f1;
+  --accent-hover: #4f52e0;
+  --accent-soft: #eceeff;
+  --accent-contrast: #ffffff;
+
+  --status-ok: #10b981;
+  --status-ok-soft: #e7f9f1;
+  --status-warn: #f59e0b;
+  --status-warn-soft: #fef4e2;
+  --status-critical: #f43f5e;
+  --status-critical-soft: #feecef;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.10);
+  --shadow-lg: 0 20px 40px -16px rgba(15, 23, 42, 0.16);
+
+  --font-display: 'Sora', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme='dark'] {
+  --bg-app: #0a0e1a;
+  --bg-app-accent: #0d1220;
+  --bg-panel: #131829;
+  --bg-panel-alt: #182036;
+
+  --border: #232a42;
+  --border-strong: #2e3654;
+
+  --text-primary: #eef1fb;
+  --text-secondary: #97a0bd;
+  --text-muted: #626a85;
+
+  --accent: #818cf8;
+  --accent-hover: #939df9;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --accent-contrast: #0a0e1a;
+
+  --status-ok: #34d399;
+  --status-ok-soft: rgba(52, 211, 153, 0.12);
+  --status-warn: #fbbf24;
+  --status-warn-soft: rgba(251, 191, 36, 0.12);
+  --status-critical: #fb7185;
+  --status-critical-soft: rgba(251, 113, 133, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 45px -16px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-app);
+  background-image: radial-gradient(circle at 12% 8%, var(--bg-app-accent), transparent 45%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Gentle fade/slide for step transitions */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+/* Animated width for progress / composition bars */
+.bar-fill {
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom scrollbar for incident list */
+.custom-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .bar-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+input[type="date"],
+input[type="number"] {
+  color-scheme: light;
+}
+[data-theme='dark'] input[type="date"],
+[data-theme='dark'] input[type="number"] {
+  color-scheme: dark;
+}
